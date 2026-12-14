@@ -6,17 +6,19 @@ Use these branches in this repository:
 - `dev` holds the shared development version. New work starts here and returns here after review and tests.
 - `feature/<short-name>` is one change started from `dev`.
 - `experiment/<short-name>` is a trial method started from `dev`.
-- Coding agents use `codex/<short-name>` or `codex/experiment/<short-name>` and follow the same process.
+- `hotfix/<short-name>` is an urgent fix started from `main`; `release/<version>` holds release fixes.
+
+Name a branch after what it changes, for example `feature/staged-renovation-packages`. Do not use tool or agent prefixes such as `claude/` or `codex/`.
 
 ### Make a change
 
-Check local work before switching branches. Start a feature or experiment from the current `dev`. Write its tests, code, documentation and examples. Open a pull request targeting `dev`.
+Check local work before switching branches. Open an issue for the change, then start a feature or experiment from the current `dev`. Write its tests, code, documentation and examples. Open a pull request targeting `dev`.
 
 {{List this repository's development check commands and review requirements.}}
 
 ### Release a tested version
 
-Finish the version and release notes on `dev`. Run the release checks and review a pull request into `main`. Preserve shared history with a normal release merge. Tag the final `main` commit, then publish from that tag and merge `main` back into `dev`.
+This repository is released with the rest of EPSM in one blanket release; see the shared branch guide. Finish the version and release notes on `dev`. Run the release checks and review a pull request into `main`. Preserve shared history with a normal release merge. Tag the final `main` commit, then publish from that tag and merge `main` back into `dev`.
 
 {{List required release checks, notebook checks, installed-package checks and external integrations. State who prepares the release.}}
 
@@ -37,7 +39,7 @@ merge pushes or label changes. Run full release verification explicitly before
 tagging or publishing, using the same immutable dependencies throughout.
 Run affected integrations before merging changes to their behaviour.
 
-Delete completed feature and `codex/` branches only after their commits are
+Delete completed feature branches only after their commits are
 preserved in `dev`. Preserve dirty worktrees and named ongoing experiments.
 After a requested main synchronization, make `dev` and `main` point to the same
 commit; this does not publish or deploy a release.
