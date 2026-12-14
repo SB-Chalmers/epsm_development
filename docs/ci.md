@@ -14,4 +14,54 @@ synchronization does not publish a release or dispatch another full suite.
 Do not retry dependency conflicts or missing credentials unchanged. Fix their
 cause, then rerun only the affected checks. Preserve failing evidence.
 
+## Shared workflows
+
+The shared CI steps are kept once, in this repository, as
+[reusable workflows](https://docs.github.com/en/actions/sharing-automations/reusing-workflows).
+A package's `ci.yml` keeps its own triggers and concurrency and calls the shared
+job:
+
+```yaml
+name: Development checks
+'on':
+  pull_request:
+    branches: [dev, main]
+  workflow_dispatch: null
+permissions:
+  contents: read
+concurrency:
+  group: ci-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+jobs:
+  ci:
+    uses: SB-Chalmers/epsm_development/.github/workflows/python-checks.yml@main
+    with:
+      install: python -m pip install -e ".[dev]"
+      test: python -m pytest -q
+```
+
+[`python-checks.yml`](../.github/workflows/python-checks.yml) runs one job on
+Ubuntu 24.04. Its inputs are:
+
+| Input | Default | Use |
+| --- | --- | --- |
+| `python-version` | `3.13` | The Python version for the job |
+| `prepare` | empty | Commands run before installing, such as downloading sibling wheels; `GH_TOKEN` holds the caller's token |
+| `install` | `python -m pip install -e ".[dev]"` | Install the package and its test tools; empty skips the step |
+| `test` | `python -m pytest -q` | The offline development checks; several lines are allowed |
+| `build-wheel` | `true` | Build the wheel after the tests |
+| `timeout-minutes` | `15` | The job's time limit |
+
+The check then appears as `ci / checks`. Use that name if branch protection
+requires a check.
+
+Call the workflow at `@main`, so packages pick up shared changes only when the
+handbook is released. Until the December 2026 release puts the file on `main`,
+use `@dev`. This repository calls its own copy with
+`uses: ./.github/workflows/python-checks.yml`.
+
+Change a shared workflow only through a pull request here, and keep its inputs
+backwards compatible. A new input needs a default that keeps the current
+behaviour.
+
 See the [shared branch and CI policy](https://github.com/SB-Chalmers/epsm_development/blob/main/docs/branches-and-releases.md).
