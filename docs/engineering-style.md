@@ -536,3 +536,83 @@ The initial Building interface is agreed and implemented. For each additional ge
 - How checks, execution handles and result inspection appear in notebooks.
 
 Write those examples first as small acceptance tests. Extend the agreed ownership and public operations; record any necessary compatibility change explicitly.
+
+### Shared verbs
+
+Packages use the same three verbs for the same kinds of work:
+
+| Verb | Meaning | Examples |
+| --- | --- | --- |
+| `check` | Say whether something is ready for the next step, and what is missing. No calculation results. | `building.check(engine="rc")`, `stock.check()` |
+| `run` | Run an engine or a prepared workflow and return its result. | `engine.run(building, weather)`, `campaign.run()` |
+| `assess` | Calculate an assessment (LCA, cost) from quantities and energy that already exist. | `epsm_lca.assess(...)` |
+
+The `epsm` facade adds one researcher verb on top of these: `evaluate`. It runs energy, LCA and cost together for the baseline and every renovation package, using `run` and `assess` underneath. A researcher who only uses `epsm` needs `check` and `evaluate`.
+
+Put verbs on the objects a researcher already holds (`building.check()`, `portfolio.evaluate(...)`) rather than in free functions they have to find. Free functions remain available inside packages for advanced use.
+
+Other operation names follow the same idea: `from_...` constructors for conversion and retrieval, `to_...` for conversion out, and `export(path)` for writing files.
+
+### Portfolios and renovation packages
+
+These objects are agreed for the `epsm` facade (decision in [epsm#113](https://github.com/SB-Chalmers/epsm/issues/113)):
+
+| Object | What it is | Owner |
+| --- | --- | --- |
+| `Portfolio` | One or more Buildings evaluated together with one weather choice | `epsm` |
+| `RenovationPackage` | A name plus Catalogue measure IDs or measure objects. It holds no physics; Core applies each measure through `Building.renovate()`. | `epsm` (measures: `epsm_data`; applying them: `epsm_core`) |
+| `StagedPackage` | Packages applied in calendar years, for example `[(2027, envelope), (2035, heat_pump)]`. Each stage is one dated Core state. | `epsm` (dated states: `epsm_core`) |
+
+```python
+import epsm
+
+sample = epsm.sample()
+portfolio = epsm.Portfolio(sample.buildings, weather=sample.weather)
+portfolio.check(engine="rc")
+
+envelope = epsm.RenovationPackage("Envelope", ["external-wall-insulation-200", "windows-u08"])
+staged = epsm.StagedPackage("Envelope, then ventilation",
+                            [(2027, envelope), (2035, epsm.RenovationPackage("FTX", ["ftx-retrofit"]))])
+
+results = portfolio.evaluate([envelope, staged], engine="rc", period=(2027, 2076))
+results.table()
+```
+
+The rules:
+
+- The baseline is always part of an evaluation.
+- RC is the default engine; EnergyPlus is one keyword away.
+- A measure that does not apply to a building (for example, roof insulation where the roof cannot be insulated) gives a row marked `not_applicable` for that building and package. The rest of the evaluation continues.
+- Stage years are calendar years.
+- A single Building has the same `check()` and `evaluate()`; it is evaluated as a portfolio of one.
+- Large campaigns run through `epsm_workflows`, using the same package objects.
+
+The top-level `epsm` namespace is `Building`, `Portfolio`, `RenovationPackage`, `StagedPackage` and `sample`. Everything else is imported from the package that owns it.
+
+### One results shape
+
+Every package's result object offers the same four methods:
+
+| Method | Returns | Notes |
+| --- | --- | --- |
+| `.table()` | A short, readable table for a notebook (a pandas `DataFrame` with the main columns and rounded values) | No I/O |
+| `.to_dataframe()` | Every row and column, unrounded, in long ("tidy") form: one row per case, one column per quantity | For analysis in pandas |
+| `.plot(kind)` | A Matplotlib `Figure`, following [plots and previews](plotting-and-previews.md) | `kind` names a supported plot |
+| `.export(path)` | Writes the full table; the file type comes from the extension (`.csv`, `.xlsx`, `.json`) | The only method that writes files |
+
+Results keep `to_dict()` and `from_dict()` for versioned serialization, as before.
+
+Each row describes one case. In `epsm` an evaluation case is one building × package × stage; a package's own result uses its natural unit (an RC run, an LCA stage). Columns follow these rules:
+
+- **Identity first:** for example `building_id`, `package`, `stage`, `year`.
+- **Units in the column name:** `delivered_energy_kwh`, `delivered_energy_kwh_per_m2`, `gwp_kgco2e`, `global_cost_sek`.
+- **Coverage is explicit:** each assessed part has a status column with one of `covered`, `excluded`, `incomplete` or `not_applicable`. A missing value is empty (`NaN`), never zero, and its status says why.
+- **Assumptions and provenance:** an `assumptions` column names the defaults and overrides used, and a `provenance_id` links the row to the evaluation that produced it.
+
+The printed representation of a result follows [object representation](#object-representation-and-inspection) and ends with a hint for the next step, for example `Results(cases=27, incomplete=2); try results.plot("carbon")`.
+
+This shape follows the tidy-data layout used across pandas and R, so results can be combined, filtered and plotted with ordinary tools.
+
+### Renamed public names
+
+A public name that is renamed keeps working for one release as a deprecated alias. The alias emits a `DeprecationWarning` that names the new name, and the release notes carry a migration note. The alias is removed in the following release.
