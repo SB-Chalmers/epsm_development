@@ -10,8 +10,22 @@ Use the same branch names and working pattern in every EPSM repository. This mak
 | `dev` | The shared development version, where new work comes together | A tested release goes to `main` |
 | `feature/<short-name>` | One feature, fix or documentation change, started from `dev` | A pull request back to `dev` |
 | `experiment/<short-name>` | A trial idea or method, started from `dev` | Tested work may go to `dev`; unfinished work stays on the branch |
+| `hotfix/<short-name>` | An urgent fix to a released version, started from `main` | A release pull request to `main`, then back into `dev` |
+| `release/<version>` | Release fixes while `dev` moves on, started from `dev` | `main`, then back into `dev` |
 
-Coding agents use `codex/<short-name>` for ordinary work, or `codex/experiment/<short-name>` for experiments. These branches follow the same rules as human-created feature and experiment branches.
+### Name branches after the work
+
+A branch name tells a reader what the branch changes. Use one of the four
+prefixes above, then a few lowercase words joined by hyphens:
+
+- `feature/staged-renovation-packages`
+- `feature/fix-atemp-for-attics`
+- `experiment/future-weather-morphing`
+
+Do not name a branch after the person or tool that made it. Branches starting
+with `claude/`, `codex/` or any other tool name are not used in EPSM
+repositories, whoever does the work. Rename such a branch before opening a pull
+request (`git branch -m feature/<what-it-does>`).
 
 `dev` is the home of development. Start work from its current version and bring completed changes back there. Keep `dev` usable: code merged into it should pass the development checks. Experiments need their own branch while their behaviour or method is unsettled.
 
@@ -39,28 +53,97 @@ git pull --ff-only origin dev
 git switch -c feature/read-weather
 ```
 
-Use `experiment/future-weather` for a trial method, or `codex/read-weather` when an agent is doing the work. Pick a name that describes one task.
+Use `experiment/future-weather` for a trial method. Pick a name that describes one task.
 
-Write the tests, make the change, update the documentation and examples, then open a pull request with **`dev` as its target**. A pull request is a proposed change that others can review before it is merged.
+Every change starts with its own issue. Add the issue to the package's roadmap
+issue, which rolls up into the platform tracker in `epsm`. Then write the tests, make the change, update the documentation and examples, then open a pull request with **`dev` as its target**. A pull request is a proposed change that others can review before it is merged.
 
 Do not send an ordinary feature or experiment straight to `main`. If an experiment is ready to become a supported feature, state what is supported, add its tests and examples, and merge that work into `dev`. Merging an experiment does not establish scientific accuracy.
 
 ## Prepare a release
 
-1. Choose the tested set of changes on `dev`. Finish its version information, release notes and any migration instructions.
-2. Run the release checks: package tests, installation checks, advertised examples and required package integrations. Run notebooks from a fresh kernel. A missing required check does not count as passing.
-3. Open a release pull request from `dev` to `main`. Review the change and check the final merge result.
-4. Merge the release using a normal merge that preserves the shared history. Do not squash or rebase this release merge.
-5. Tag the resulting `main` commit as `vX.Y.Z`, using that package's actual version, then publish from that tag.
-6. Bring `main` back into `dev` so the next development cycle includes the released history.
+EPSM releases all packages together, once, at the end of a development cycle.
+This is the **blanket release**. Between releases, finished work stays on `dev`
+and nothing is promoted to `main` or tagged. This keeps release work and
+Actions minutes to one campaign.
 
-Feature pull requests may be squashed into `dev` when that makes their history clearer. Release merges keep the shared history so later releases and fixes can be merged cleanly.
+### The rolling candidate
 
-If development must continue while a release is being checked, start a temporary `release/X.Y.Z` branch from the chosen `dev` commit. Put only release fixes there. Merge it into `main` after the checks, tag the released commit, then merge the released history back into `dev`.
+`epsm` keeps two lists of package versions:
 
-Each package can have its own version and release date. Before an EPSM release, record which package versions passed the shared use cases. Research studies pin those versions or exact commits; they do not follow a moving branch name.
+- `compatibility.json` names the combination that passed the last release. It
+  changes only at a release.
+- `compatibility-candidate.json` is the **rolling candidate**: the current `dev`
+  commit of each package. Update it as features land in each `dev`, in one pull
+  request to `epsm`, so it always shows what the next release will contain.
 
-Never move or reuse a published release tag. A correction needs a new version.
+The full **Release verification** workflow in `epsm` is started by hand. Give it
+the full commit SHA of the `epsm` revision whose candidate file you want to
+test. Run it once at the freeze, and again only if a fix changes a package.
+Do not run it to get another green check on a revision that has already
+passed.
+
+### Release steps
+
+1. **Freeze.** Stop merging features. Update the candidate to the frozen `dev`
+   heads and run Release verification once. Fix failures on `dev` and rerun
+   only the affected checks.
+2. **Finish each package.** Set its version in `pyproject.toml` (or
+   `package.json`), update `RELEASE_NOTES.md` and any migration notes on `dev`.
+3. **Promote.** In each repository, open one release pull request from `dev` to
+   `main`. Merge it with a normal merge commit, not a squash or rebase. Go in
+   dependency order: Data, then Core, then LCA, RC and smhi2epw, then DB,
+   Workflows and Studies, then `epsm`, Viewer, Studio and this handbook.
+4. **Tag and publish.** Tag the merged `main` commit as `vX.Y.Z` with the
+   package's own version, and create a GitHub release from the tag. The tag
+   starts the publishing workflows below. Tags are pushed by a maintainer.
+5. **Record the combination.** Copy the released versions into `epsm`'s
+   `compatibility.json`, with the platform name for the combination (for
+   example `EPSM 2026.12`), and record the release in this handbook.
+6. **Sync.** Merge `main` back into `dev` in every repository, so both branches
+   point at the same history.
+
+Research studies pin those versions or exact commits; they do not follow a
+moving branch name. Never move or reuse a published release tag. A correction
+needs a new version.
+
+If development must continue while a release is being checked, start a
+temporary `release/X.Y.Z` branch from the frozen `dev` commit. Put only release
+fixes there, then merge it into `main` and back into `dev`.
+
+### Publish Python packages to PyPI
+
+Each Python package has a `release.yml` workflow that runs on a `v*` tag only:
+
+1. Check that the tag matches the version in `pyproject.toml`.
+2. Build the sdist and wheel once with `python -m build` (or `maturin` for
+   `epsm_rc`, which builds a wheel per platform).
+3. Install the built wheel in a clean environment and import it.
+4. Upload with [`pypa/gh-action-pypi-publish`](https://github.com/pypa/gh-action-pypi-publish)
+   using [trusted publishing](https://docs.pypi.org/trusted-publishers/). The
+   job runs in a `pypi` environment with `id-token: write`; no API token is
+   stored in the repository.
+5. Attach the same files to the GitHub release.
+
+Set up the trusted publisher on PyPI once per package (project, repository,
+workflow file and environment name). A package's dependencies on other EPSM
+packages use version ranges from PyPI, not Git URLs, so `pip install epsm`
+works without access to the source repositories.
+
+### Publish container images to ghcr.io
+
+Applications that run on a server, such as Studio, publish images to the GitHub
+Container Registry (`ghcr.io/sb-chalmers/<image>`) on a `v*` tag only:
+
+1. Log in with [`docker/login-action`](https://github.com/docker/login-action)
+   and the workflow's `GITHUB_TOKEN`, with `packages: write` permission.
+2. Make tags with [`docker/metadata-action`](https://github.com/docker/metadata-action):
+   the version (`0.4.0`), the minor version (`0.4`) and the commit SHA.
+3. Build and push once with [`docker/build-push-action`](https://github.com/docker/build-push-action).
+
+Deploy a server by pulling a version tag, never `latest`, so a deployment
+names the exact release it runs. Pull requests may build an image to check
+the `Dockerfile`, but do not push it.
 
 ## Fix an urgent problem in a released version
 
@@ -140,7 +223,7 @@ the original failure history.
 
 ## Prune finished branches
 
-After a normal merge into `dev`, delete the completed feature or `codex/` branch
+After a normal merge into `dev`, delete the completed feature branch
 locally and remotely once its tip is an ancestor of `dev`. Keep explicitly named
 ongoing experiments. For an earlier squash merge, review or merge the remaining
 history before deleting it; do not assume a closed PR proves all commits survived.
