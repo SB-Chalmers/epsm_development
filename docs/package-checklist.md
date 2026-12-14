@@ -44,7 +44,8 @@ example by running a command or opening a file. "Mostly done" is not ticked.
 
 - [ ] `LICENSE` is MIT, following the [licensing policy](licensing.md), and
       third-party terms are kept.
-- [ ] `CONTRIBUTING.md` points to the handbook's contributor guidance.
+- [ ] `CONTRIBUTING.md` points to the handbook's contributor guidance, and the
+      README links the [guide for outside researchers](contributing-for-researchers.md).
 - [ ] `CITATION.cff` is present and accurate.
 - [ ] The GitHub description and topics are accurate.
 - [ ] `main` and `dev` exist, `main` is the default branch, and ordinary pull

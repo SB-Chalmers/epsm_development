@@ -18,7 +18,9 @@ package that owns it.
 
 ## Getting started
 
-Start with [How to contribute](CONTRIBUTING.md), then read the
+Researchers outside the core team can start with
+[Contributing as an outside researcher](docs/contributing-for-researchers.md).
+Developers start with [How to contribute](CONTRIBUTING.md), then read the
 [engineering guide](docs/engineering-style.md) and try the
 [small example notebooks](examples/README.md).
 
