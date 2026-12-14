@@ -60,6 +60,29 @@ handbook is released. Until the December 2026 release puts the file on `main`,
 use `@dev`. This repository calls its own copy with
 `uses: ./.github/workflows/python-checks.yml`.
 
+### Artefact check
+
+[`artefact-check.yml`](../.github/workflows/artefact-check.yml) runs
+[`scripts/check_artefacts.py`](../scripts/check_artefacts.py) on every tracked
+file. It fails when it finds files for coding tools (`CLAUDE.md`, `.cursor/`,
+`.github/copilot-instructions.md` and similar), handoff notes, session logs,
+branch names with tool prefixes, or an `AGENTS.md` that does more than point to
+`CONTRIBUTING.md`. Every EPSM repository runs it as a second job in `ci.yml`:
+
+```yaml
+jobs:
+  artefacts:
+    uses: SB-Chalmers/epsm_development/.github/workflows/artefact-check.yml@main
+```
+
+Until the December 2026 release, use `@dev` and add
+`with: {handbook-ref: dev}`. Run it locally from a repository root with
+`python path/to/epsm_development/scripts/check_artefacts.py`.
+
+A file that must mention the wording, such as a guide that explains this rule,
+can be listed in `.github/artefact-check-ignore`, one glob pattern per line.
+Keep that list short and add a comment for each entry.
+
 Change a shared workflow only through a pull request here, and keep its inputs
 backwards compatible. A new input needs a default that keeps the current
 behaviour.

@@ -1,0 +1,42 @@
+# Fail when agent instructions, handoff notes or session logs are committed.
+#
+# Call it from a repository's .github/workflows/ci.yml as a second job:
+#
+#   jobs:
+#     artefacts:
+#       uses: SB-Chalmers/epsm_development/.github/workflows/artefact-check.yml@main
+#
+# See docs/ci.md for the inputs and for listing deliberate exceptions.
+name: Artefact check
+
+on:
+  workflow_call:
+    inputs:
+      handbook-ref:
+        description: Branch or tag of epsm_development whose check script is used
+        type: string
+        default: main
+
+permissions:
+  contents: read
+
+jobs:
+  artefacts:
+    name: artefacts
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          repository: SB-Chalmers/epsm_development
+          ref: ${{ inputs.handbook-ref }}
+          path: .epsm-handbook
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - name: Look for agent and session artefacts
+        run: python .epsm-handbook/scripts/check_artefacts.py .
