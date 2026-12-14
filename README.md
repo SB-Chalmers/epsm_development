@@ -20,8 +20,7 @@ package that owns it.
 
 Start with [How to contribute](CONTRIBUTING.md), then read the
 [engineering guide](docs/engineering-style.md) and try the
-[small example notebooks](examples/README.md). Coding agents also follow
-[AGENTS.md](AGENTS.md).
+[small example notebooks](examples/README.md).
 
 To check the handbook locally, use Python 3.11+ and Git. No extra packages are
 needed for these checks.
@@ -30,6 +29,7 @@ needed for these checks.
 git clone https://github.com/SB-Chalmers/epsm_development.git
 cd epsm_development
 python3 scripts/check_docs.py
+python3 scripts/check_artefacts.py
 python3 -m unittest discover -s tests -v
 python3 scripts/run_examples.py
 ```
@@ -41,7 +41,7 @@ python3 scripts/run_examples.py
 - [Writing guide](docs/writing-guide.md)
 - [Branches and releases](docs/branches-and-releases.md)
 - [Package checklist](docs/package-checklist.md)
-- [Harmonised release record, 29 October 2026](docs/harmonised-release-2026-10-29.md)
+- [Harmonised release record, 29 October 2026](records/harmonised-release-2026-10-29.md)
 - [Examples and common use cases](docs/examples-and-use-cases.md)
 
 ## License

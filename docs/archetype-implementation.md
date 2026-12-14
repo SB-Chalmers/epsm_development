@@ -1,7 +1,7 @@
 # Archetype implementation series
 
 **Approved plan, 15 October 2026.** This page preserves the ordered implementation
-scope and merge gates. The [verification register](archetype-verification.md)
+scope and merge gates. The [verification register](../records/archetype-verification.md)
 records merged steps and final installed evidence; this plan alone establishes
 no passing package or engine result. The [authoring guide](archetype-authoring.md)
 describes the corresponding interfaces. Migration adapters remain until the

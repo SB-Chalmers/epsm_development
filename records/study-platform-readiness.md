@@ -179,7 +179,7 @@ make two engines agree.
    the checked owner identities. Keep candidate records distinct from supported
    releases; publish the final evidence and remaining limits here by reference.
 
-The existing [compatibility contract](platform-compatibility.md) remains the
+The existing [compatibility contract](../docs/platform-compatibility.md) remains the
 source of package pins. Candidate receipts capture all actual source revisions;
 EPSM's `self` entry resolves to the captured EPSM checkout without a circular
 commit hash. Required owner tests, real-engine checks, installed handoffs and

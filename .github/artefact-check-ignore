@@ -5,3 +5,5 @@ tests/test_artefact_check.py
 # Guides that explain the rule.
 docs/ci.md
 docs/package-checklist.md
+# Dated records keep the branch names and wording used at the time.
+records/*

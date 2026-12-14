@@ -82,7 +82,7 @@ without EnergyPlus does not establish the engine gates.
 
 ## Release order
 
-Each step followed [branches and releases](branches-and-releases.md): merge the
+Each step followed [branches and releases](../docs/branches-and-releases.md): merge the
 preparation pull request into `dev`, open the release pull request from `dev` to
 `main`, merge it with a normal merge, tag `vX.Y.Z`, then bring `main` back into
 `dev`. Steps 1 to 6 were planned on the morning of 29 October; Workflows and
@@ -127,7 +127,7 @@ preparation branches are deleted.
   `epsm_workflows` and `epsm_studies` ended within seconds with no step
   executed, including the dependency-light `ci`; public repositories ran
   normally. Treat this as an account spending restriction per [branches and
-  releases](branches-and-releases.md): fix the configuration, do not rerun. Their
+  releases](../docs/branches-and-releases.md): fix the configuration, do not rerun. Their
   0.5.0 releases rest on local suites and on EPSM's candidate verification, which
   installs both packages.
 - **Database PostGIS acceptance** ran locally only, for the reason in the table.

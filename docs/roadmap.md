@@ -1,6 +1,8 @@
 # EPSM development roadmap
 
-**Historical planning snapshot, 13–14 October 2026, before implementation.** This page preserves the original sequence and unresolved questions. Its proposed names, APIs and statuses are superseded by the [current harmonisation guide](harmonisation.md), [file map](harmonisation-file-map.md) and [repository review register](harmonisation-review.md).
+> **Superseded.** This page is kept for its history and is no longer the plan. The December 2026 release is planned in the roadmap issue [epsm_development#48](https://github.com/SB-Chalmers/epsm_development/issues/48) and the platform tracker [epsm#118](https://github.com/SB-Chalmers/epsm/issues/118).
+
+**Historical planning snapshot, 13–14 October 2026, before implementation.** This page preserves the original sequence and unresolved questions. Its proposed names, APIs and statuses are superseded by the [current harmonisation guide](harmonisation.md), [file map](harmonisation-file-map.md) and [repository review register](../records/harmonisation-review.md).
 
 **Working direction: 13 October 2026.** This roadmap turns the [ecosystem review](ecosystem-review.md) into manageable work. It keeps useful implementations, gives each responsibility one owner and makes the platform easier for researchers and new contributors to understand.
 

@@ -19,8 +19,8 @@ ready-to-consume public operations rather than Studio-specific HTTP layers.
 EPSM owns the supported platform manifest and the installed checks connecting
 scientific packages. Each package keeps its version, dependency bounds and tests.
 The handbook owns these shared instructions and records the exact evidence when
-available. See [platform compatibility](platform-compatibility.md) and
-[plots and previews](plotting-and-previews.md).
+available. See [platform compatibility](../docs/platform-compatibility.md) and
+[plots and previews](../docs/plotting-and-previews.md).
 
 The legacy production Studio application has not been changed by this
 preparation. The replacement Studio remains a plan and a minimal frontend

@@ -59,7 +59,7 @@ published on a package index. The private
 [Viewer repository](https://github.com/SB-Chalmers/epsm_viewer) owns the npm
 tarball, Python wheel and source archive. Its `docs/release.md` explains authenticated
 artifact download and installation. Check the
-[readiness record](studio-readiness-2026-10-20.md) before assuming a release or CI
+[readiness record](../records/studio-readiness-2026-10-20.md) before assuming a release or CI
 artifact exists. With the checked wheel installed:
 
 ```python

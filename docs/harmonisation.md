@@ -2,10 +2,10 @@
 
 **Development update, 15 October 2026.**
 This page combines the existing released platform with the archetype development
-route. The [archetype register](archetype-verification.md) records exact tested
+route. The [archetype register](../records/archetype-verification.md) records exact tested
 revisions; these changes do not create a release or establish scientific validity.
 See the [file map](harmonisation-file-map.md) for ownership
-changes and remaining migration work. The [review register](harmonisation-review.md) records per-repository findings and verification.
+changes and remaining migration work. The [review register](../records/harmonisation-review.md) records per-repository findings and verification.
 
 ## Decisions to discuss
 

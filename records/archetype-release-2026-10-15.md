@@ -27,7 +27,7 @@ This sequence versions the already merged archetype authoring, shared applicatio
 atomic assignments, consumer migrations and API removals. It adds no scientific
 algorithm, physical recipe or public API beyond that merged development work.
 Use the current public `Catalogue`, authored archetypes and `Building.apply_archetype`
-routes documented in [archetype authoring](archetype-authoring.md). Removed
+routes documented in [archetype authoring](../docs/archetype-authoring.md). Removed
 loader and profile APIs require migration; each package's release notes retains
 the exact removal details. Previous release notes and tags remain intact.
 

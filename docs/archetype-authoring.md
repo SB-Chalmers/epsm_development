@@ -2,7 +2,7 @@
 
 **Implemented on dev, 15 October 2026.** Catalogue selection and custom authoring
 use the same physical classes and building-application route. The
-[verification register](archetype-verification.md) records the merged PRs and exact
+[verification register](../records/archetype-verification.md) records the merged PRs and exact
 installed package combination. These development changes do not create a release.
 The [harmonisation guide](harmonisation.md) describes the platform interfaces and
 the [implementation series](archetype-implementation.md) records the approved scope.
@@ -229,7 +229,7 @@ series.
 ## Acceptance scenarios
 
 These extend [UC03](../use_cases/README.md#the-common-stories). The
-[verification register](archetype-verification.md) maps each requirement to its
+[verification register](../records/archetype-verification.md) maps each requirement to its
 owning tests and records the completed gates and their scope.
 
 | ID | Scenario | Observable acceptance |

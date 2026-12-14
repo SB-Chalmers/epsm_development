@@ -1,8 +1,8 @@
 # Repository synchronization — 14 October 2026
 
-**Historical baseline preparation record.** The repository and branch descriptions below refer to that preparation, before the harmonisation implementation. Subsequent development status is recorded in the [harmonisation guide](harmonisation.md) and [review register](harmonisation-review.md).
+**Historical baseline preparation record.** The repository and branch descriptions below refer to that preparation, before the harmonisation implementation. Subsequent development status is recorded in the [harmonisation guide](../docs/harmonisation.md) and [review register](harmonisation-review.md).
 
-This records the preparation requested by the maintainer before the harmonisation refactor. The maintainer explicitly requested committing the current local work, making `main` the latest baseline, and synchronizing the repositories to SB-Chalmers. This one-time baseline update does not change the ordinary [development and release policy](branches-and-releases.md) or certify a scientific release.
+This records the preparation requested by the maintainer before the harmonisation refactor. The maintainer explicitly requested committing the current local work, making `main` the latest baseline, and synchronizing the repositories to SB-Chalmers. This one-time baseline update does not change the ordinary [development and release policy](../docs/branches-and-releases.md) or certify a scientific release.
 
 ## Repositories
 
@@ -50,4 +50,4 @@ These checks do not establish a fully passing platform integration suite. Workfl
 
 ## Next harmonisation step
 
-Agree Database versus EPSM stock responsibilities and the location of reusable assumptions using [D03 and D04](harmonisation.md#decisions-to-discuss) and the [file map](harmonisation-file-map.md). Database's current distribution/import/command remain `sweden-ubem`, `sweden_ubem`, and `sweden-ubem`; their migration needs compatibility decisions and integration checks. Common data models, package transfers and public API refactors remain proposed.
+Agree Database versus EPSM stock responsibilities and the location of reusable assumptions using [D03 and D04](../docs/harmonisation.md#decisions-to-discuss) and the [file map](../docs/harmonisation-file-map.md). Database's current distribution/import/command remain `sweden-ubem`, `sweden_ubem`, and `sweden-ubem`; their migration needs compatibility decisions and integration checks. Common data models, package transfers and public API refactors remain proposed.
