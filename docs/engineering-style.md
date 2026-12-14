@@ -83,6 +83,32 @@ records implementation and release status for this ownership extension.
 
 Do not introduce a universal `Entity` base class, a general plugin system or another shared package until two real users of that code show why it is needed. The umbrella should call the owning implementation, not copy its algorithms.
 
+### One owner for each renovation step
+
+A renovation passes through several packages. Each step has one owner, so a
+rule is written, tested and fixed in one place. Other packages call the owner's
+public API and do not repeat its logic.
+
+| Step | Owner | What the owner provides | What it does not do |
+| --- | --- | --- | --- |
+| Define a measure or package | `epsm_data` | Renovation measures, standard renovation packages, their constructions, service lives, prices and climate factors, each with a source and version | Apply a measure to a building, run a simulation or assess results |
+| Apply a measure, with a date | `epsm_core` | A new Building revision with the measure applied, including the year it takes effect for staged packages; checks that the measure fits the building; the quantities added and removed | Choose which measures to try, look up catalogue entries itself or calculate climate impact or cost |
+| Simulate a renovated building | `epsm_core` (EnergyPlus) and `epsm_rc` | Energy results for each Building revision through the shared engine interface | Decide which revisions to compare |
+| Assess climate impact and cost | `epsm_lca` | LCA and LCC results for a renovation path, including staged packages, discounting and replacements counted from each install year | Simulate energy or define factors and prices |
+| Compose and evaluate packages | `epsm` | `RenovationPackage`, `StagedPackage` and `Portfolio` for researchers; `evaluate()` runs the baseline and each package and returns one `Results` with energy, LCA and LCC side by side | Hold its own copy of measure definitions, physical rules or assessment methods |
+| Explore many options at scale | `epsm_workflows` | Parameter designs and renovation searches over many buildings and packages, run locally or on Slurm, with checkpoints and execution records | Define measures, apply them to buildings or assess results itself |
+| Keep and share study results | `epsm_studies` | Study archives and summaries of evaluated packages | Run the evaluation |
+
+For example, a researcher who adds external wall insulation in 2030 and a heat
+pump in 2035 uses `epsm` to build a `StagedPackage`. The insulation and heat pump
+definitions come from `epsm_data`. `epsm_core` makes one Building revision for
+each stage and simulates it. `epsm_lca` assesses the whole path. `epsm` puts the
+energy, LCA and LCC results in one table. A national search over the same
+packages runs the same steps through `epsm_workflows`.
+
+If a step seems to need a second owner, change the owner's API instead. Record
+the change in the [scope note](#scope-note-for-a-change) of the issue.
+
 ### Scope note for a change
 
 Record the following before implementation, in the issue, design note or pull request:
