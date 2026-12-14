@@ -35,6 +35,12 @@ Keep those relationships clear. The ordinary API should use familiar objects and
 | ArchetypeApplicationReport | EPSM's retained record of applied, replaced, retained and unmatched choices, sources, assumptions and unresolved requirements |
 | Profile | A named set of assumptions or schedules; qualify the name when its purpose is unclear |
 | Scenario | An independent Building alternative with declared changes and an identifiable renovation path; no dates or fixed stage slots are required |
+| Portfolio | One or more Buildings evaluated together with one weather choice |
+| Measure | One Catalogue renovation action, such as added insulation or new windows, applied by Core |
+| RenovationPackage | A named set of measures applied together as one renovation step |
+| StagedPackage | Renovation packages applied in calendar years; each stage is one dated Building state |
+| Evaluation case | One building × package × stage in an `epsm` evaluation, giving one results row |
+| Coverage | Whether a result part is `covered`, `excluded`, `incomplete` or `not_applicable` |
 | Evidence release | A fixed published selection of database evidence and its processing history |
 | Model snapshot | A fixed version of an authored model; later edits do not change it |
 | Weather | A weather file or artifact with location, calendar, source period and generation history |
