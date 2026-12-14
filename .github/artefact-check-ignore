@@ -1,0 +1,7 @@
+# The artefact check itself, its tests and its workflow name what it looks for.
+scripts/check_artefacts.py
+tests/test_artefact_check.py
+.github/workflows/artefact-check.yml
+# Guides that explain the rule.
+docs/ci.md
+docs/package-checklist.md
