@@ -2,6 +2,10 @@
 
 Welcome to the project. A good contribution can be small: a clearer example, a test for a bug, a better error message or one well-defined feature.
 
+If you are a researcher outside the core team, start with
+[Contributing as an outside researcher](docs/contributing-for-researchers.md).
+It explains which package to use and what a change to scientific values needs.
+
 ## Choose a small task
 
 Write down the behaviour you want to change and which package owns it. The [responsibility table](docs/engineering-style.md#responsibility-boundaries) can help. If the task crosses packages, describe what one package sends to the next.
