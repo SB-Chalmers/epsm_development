@@ -50,8 +50,9 @@ not an implemented API.
 1. Read [How to contribute](../CONTRIBUTING.md) for a short guide to making a change.
 2. Read [Project layout](../docs/project-layout.md) and [Inputs, outputs and package APIs](../docs/io-and-api.md) before starting a module.
 3. Find your topic in [Engineering and API style](../docs/engineering-style.md).
-4. Try the [small example notebooks](../examples/README.md). Read [Examples and common use cases](../docs/examples-and-use-cases.md) when adding an example to a package.
-5. Read [Harmonisation](../docs/harmonisation.md) for the released APIs and their limits. The [ecosystem review](../docs/ecosystem-review.md) and [original roadmap](../docs/roadmap.md) preserve the earlier review and its rationale.
+4. Before a release, check the package against the [package checklist](../docs/package-checklist.md).
+5. Try the [small example notebooks](../examples/README.md). Read [Examples and common use cases](../docs/examples-and-use-cases.md) when adding an example to a package.
+6. Read [Harmonisation](../docs/harmonisation.md) for the released APIs and their limits. The [ecosystem review](../docs/ecosystem-review.md) and [original roadmap](../docs/roadmap.md) preserve the earlier review and its rationale.
 
 Coding agents should also read [AGENTS.md](../AGENTS.md).
 
