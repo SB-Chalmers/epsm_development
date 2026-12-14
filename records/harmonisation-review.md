@@ -42,22 +42,22 @@ excluded from this stabilization; their entries below are historical.
 **Review date: 14 October 2026.** Each repository has a dedicated review agent.
 Reviews run in batches because only three worker agents can run concurrently.
 The reference is this `epsm_development` handbook, particularly
-[ownership and API style](engineering-style.md),
-[shared models](terminology-and-models.md),
-[package handoffs](io-and-api.md) and
-[branch policy](branches-and-releases.md).
+[ownership and API style](../docs/engineering-style.md),
+[shared models](../docs/terminology-and-models.md),
+[package handoffs](../docs/io-and-api.md) and
+[branch policy](../docs/branches-and-releases.md).
 
 The implementation is on coordinated `codex/harmonisation` branches. A checked
 development route is not a stable release or evidence of prediction accuracy.
-The [architecture guide](harmonisation.md) describes its supported scope; the
-[file map](harmonisation-file-map.md) records transfers and archive destinations.
+The [architecture guide](../docs/harmonisation.md) describes its supported scope; the
+[file map](../docs/harmonisation-file-map.md) records transfers and archive destinations.
 
 ## Archive and review status at that checkpoint
 
 **Scope update, 14 October 2026, after the checkpoint below.** Reusable Workflows
 execution, parametric/GSA and renovation search remain active, as does Studies
 `PaperStudy`. Outdated named studies and their specific scripts/import routes are
-archived under the [study archive decision](study-archive-policy.md). Their earlier
+archived under the [study archive decision](../docs/study-archive-policy.md). Their earlier
 test and transfer counts remain a record of that checkpoint, not a continued
 compatibility or reproduction promise.
 

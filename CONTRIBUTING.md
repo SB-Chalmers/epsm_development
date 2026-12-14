@@ -44,6 +44,24 @@ Log important operations using the shared conventions. Keep logging configuratio
 
 Use [the shared MIT policy](docs/licensing.md) for EPSM's own code, documentation and examples. Submit material you have the right to share under MIT. Keep existing copyright notices and identify imported code, assets or data and their separate terms.
 
+## Working in this repository
+
+This repository is the handbook. It holds documentation, templates, small
+example notebooks and the checks that keep them working.
+
+- Keep a change inside this repository. Guidance written here does not by
+  itself change another EPSM package; open an issue in that package instead.
+- Keep today's software, agreed package boundaries and illustrative future APIs
+  clearly apart. Never present a future API sketch as implemented behaviour, or
+  a skipped check as a passing one.
+- Check versions, test counts and claims about scientific validation against
+  their source before changing them. Dated records in `records/` stay as they
+  were written.
+- Do not add a generic entity framework, a live database connection or a
+  scientific calculation here. Those belong in the owning package.
+- Keep logging, object representation and evidence rules consistent across
+  examples, using the shared glossary and the plotting guide.
+
 ## Help the reviewer
 
 Describe the problem, the resulting behaviour and how you checked it. Mention anything that is still uncertain. Include the commands and relevant test results, including skipped checks.
@@ -52,6 +70,7 @@ For a change to this repository, run:
 
 ```sh
 python3 scripts/check_docs.py
+python3 scripts/check_artefacts.py
 python3 -m unittest discover -s tests -v
 python3 scripts/run_examples.py
 ```
@@ -66,4 +85,4 @@ Add or update a small notebook in `examples/` when a public feature needs a usag
 
 The new EPSM interface is still being discussed. If an example uses an API that does not exist yet, label it **illustrative API** and explain what decision it helps us explore.
 
-Please keep questions and examples in the open so the next developer or agent can follow the reasoning.
+Please keep questions and examples in the open so the next developer can follow the reasoning.

@@ -72,7 +72,7 @@ Use the same names in public methods, docstrings, logs, plot legends and noteboo
 
 Use the owning package's public objects and validators. EPSM should not maintain a second physical model with a second set of validation rules. If an adapter needs a small intermediate value, explain why and keep it limited to that conversion.
 
-The [study platform campaign](study-platform-readiness.md) adds the named study
+The [study platform campaign](../records/study-platform-readiness.md) adds the named study
 result collection as a new interface. Workflows retains attempts and durable
 artifacts; Studies associates those outcomes with the research record. The
 campaign's acceptance receipts determine when that interface is supported.
@@ -110,7 +110,7 @@ The current local route follows this sequence:
 5. EPSM normalizes energy outputs, runs LCA and appends the combined evaluation to `building.results`. An incomplete or failed assessment preserves the completed energy result. Workflows retains case outcomes and separate cache identities.
 6. A renovation scenario creates an independent revision. The baseline, earlier inputs and results remain available unchanged.
 
-The [review register](harmonisation-review.md) records local verification and missing deployment checks. Live database access, weather acquisition and Vera execution each need their own stated evidence; a local simulation does not verify those services. Use [the common use cases](../use_cases/README.md) when extending this route.
+The [review register](../records/harmonisation-review.md) records local verification and missing deployment checks. Live database access, weather acquisition and Vera execution each need their own stated evidence; a local simulation does not verify those services. Use [the common use cases](../use_cases/README.md) when extending this route.
 
 ## Agree a format before implementing it
 

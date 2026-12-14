@@ -8,7 +8,7 @@ cross-owner acceptance stories and staged development-to-main promotion.
 Candidate verification uses EPSM's central compatibility tooling and exact source
 revisions. Feature, development-merge and released-artifact checks remain separate
 evidence; required checks that did not run are never treated as passes. The
-[campaign record](docs/study-platform-readiness.md) carries current status. Studio
+[campaign record](records/study-platform-readiness.md) carries current status. Studio
 authentication, projects and application integration remain subsequent work.
 
 # Release 0.5.1 — 20 October 2026
@@ -18,7 +18,7 @@ private Viewer delivery, Studio application ownership and EPSM's central
 compatibility-manifest contract. The six published runtime releases retain
 checked distributions and durable evidence. The six consumer owner runs and
 active documentation follow-ups passed, followed by the final coordinated
-metadata audit. See the [readiness record](docs/studio-readiness-2026-10-20.md)
+metadata audit. See the [readiness record](records/studio-readiness-2026-10-20.md)
 for exact evidence and the distinction between tested release pins and later
 documentation/CI main commits.
 
@@ -39,7 +39,7 @@ acceptance register and migration routes. No new scientific behavior or public
 API is introduced by this documentation release.
 
 The coordinated releases are Data 0.6.0, Core 0.4.0, Database 0.3.0 and EPSM 0.3.0.
-See the [release record and exact verification](docs/archetype-release-2026-10-15.md)
+See the [release record and exact verification](records/archetype-release-2026-10-15.md)
 for released commits, artifact hashes, passing tagged checks and preserved work.
 Earlier verification records remain dated and unchanged. Private-repository
 protection is unavailable; the record states the intended configuration and the

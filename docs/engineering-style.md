@@ -4,7 +4,7 @@
 
 **Date:** 14 October 2026
 
-**Audience:** Developers, researchers and coding agents contributing to EPSM
+**Audience:** Developers and researchers contributing to EPSM
 
 Welcome to EPSM. Our aim is to make each library easy to understand, test and use. Each part should have one clear job. Source code should explain the building and research ideas behind its calculations. Documentation, logs and printed objects should help people see what is happening during a study.
 
@@ -78,7 +78,7 @@ Core and RC define their engine outputs; EPSM normalizes the common demand and
 delivered-energy boundary. LCA defines assessment meaning. Workflows retains
 execution evidence. Studies verifies and publishes portable collection snapshots
 and general summaries. Database may link published study artifacts to buildings
-and evidence releases. The [study platform campaign](study-platform-readiness.md)
+and evidence releases. The [study platform campaign](../records/study-platform-readiness.md)
 records implementation and release status for this ownership extension.
 
 Do not introduce a universal `Entity` base class, a general plugin system or another shared package until two real users of that code show why it is needed. The umbrella should call the owning implementation, not copy its algorithms.
@@ -209,7 +209,7 @@ print(result.lca.status, result.lca.requirements)
 assert building.results.latest is result
 ```
 
-Use `Building.from_record(record, ...)` for evidence conversion and `baseline.renovate(*measures)` for an independent alternative. `epsm_workflows` owns prepared execution and renovation search; `epsm_studies.PaperStudy` stores a named research protocol. There is no public SimulationRequest step or `epsm.Study`/`epsm.Workflow` facade. See the [common use cases](../use_cases/README.md) and [review register](harmonisation-review.md) for the scope actually checked.
+Use `Building.from_record(record, ...)` for evidence conversion and `baseline.renovate(*measures)` for an independent alternative. `epsm_workflows` owns prepared execution and renovation search; `epsm_studies.PaperStudy` stores a named research protocol. There is no public SimulationRequest step or `epsm.Study`/`epsm.Workflow` facade. See the [common use cases](../use_cases/README.md) and [review register](../records/harmonisation-review.md) for the scope actually checked.
 
 ## Test-driven development
 

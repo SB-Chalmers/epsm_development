@@ -2,7 +2,7 @@
 
 **Status: release contract, 20 October 2026.** The central interface is on EPSM
 `main`; the next supported package combination is still being checked. The
-[readiness record](studio-readiness-2026-10-20.md) tracks its promotion and each
+[readiness record](../records/studio-readiness-2026-10-20.md) tracks its promotion and each
 consumer's adoption. This page does not certify an untested package combination.
 
 EPSM owns the reviewed combination in
@@ -124,7 +124,7 @@ heads. Required private read-only keys must be configured for each consumer,
 including Studies' new installed integration lane. Keep local wheel receipts,
 hosted check status and released compatibility distinct. After development
 conflicts or merges, check the newly captured actual revisions again. See the
-[study campaign](study-platform-readiness.md) for the acceptance and promotion
+[study campaign](../records/study-platform-readiness.md) for the acceptance and promotion
 sequence; this paragraph does not claim that any hosted run has passed.
 
 On 21 October 2026, read-only protection queries for these four private consumer

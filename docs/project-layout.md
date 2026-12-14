@@ -13,7 +13,7 @@ package-repository/
   README.md
   pyproject.toml
   LICENSE
-  AGENTS.md
+  CONTRIBUTING.md
   src/
     package_name/
       __init__.py

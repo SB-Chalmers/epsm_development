@@ -56,6 +56,6 @@ runtime hash. Custom handlers must declare the identity of any external engine
 they use. The earlier offline checkpoint counts predate this fix.
 
 The [harmonisation guide](harmonisation.md), [file map](harmonisation-file-map.md),
-[use cases](../use_cases/README.md) and [review register](harmonisation-review.md)
+[use cases](../use_cases/README.md) and [review register](../records/harmonisation-review.md)
 apply this scope. Earlier verification counts and transfer checks remain dated
 historical evidence; they do not promise continued execution of archived studies.
