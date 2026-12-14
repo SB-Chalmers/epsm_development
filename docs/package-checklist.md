@@ -24,8 +24,8 @@ example by running a command or opening a file. "Mostly done" is not ticked.
 - [ ] File and service access sits in the I/O module, as in
       [inputs, outputs and package APIs](io-and-api.md). The package uses other
       packages only through their public APIs.
-- [ ] Renamed names keep a deprecated alias for one release, with a migration
-      note.
+- [ ] Every renamed or removed public name is listed in the release notes with
+      its replacement, as in [renamed public names](engineering-style.md#renamed-public-names).
 - [ ] Events use the shared [logging conventions](logging.md).
 
 ## Documentation

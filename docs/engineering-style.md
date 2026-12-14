@@ -615,4 +615,4 @@ This shape follows the tidy-data layout used across pandas and R, so results can
 
 ### Renamed public names
 
-A public name that is renamed keeps working for one release as a deprecated alias. The alias emits a `DeprecationWarning` that names the new name, and the release notes carry a migration note. The alias is removed in the following release.
+Renames in the December 2026 release are a clean break (decision in [epsm#114](https://github.com/SB-Chalmers/epsm/issues/114)). Old names stop working at the release; no deprecated aliases are kept. Each package's release notes list every renamed or removed public name with its replacement, and `epsm` publishes one migration guide that collects them for researchers.
