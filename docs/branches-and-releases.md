@@ -197,7 +197,8 @@ These are settings to apply when each repository adopts the policy. Adding this 
 | Platform metadata report | Weekly or explicitly requested in `epsm` | Dependency metadata and source references; no downstream workflow dispatches |
 
 Each package states its exact development commands in `.github/workflows/ci.yml`
-and their scope in `docs/ci.md`. Development checks must work without a live
+and their scope in `docs/ci.md`. Packages call the shared
+[reusable workflows](ci.md#shared-workflows) instead of copying their steps. Development checks must work without a live
 provider, production database or engine download. Core may use the supported
 Data package; other packages install only the collaborators their selected tests
 need. Tests needing omitted optional integrations remain release checks, and a

@@ -1,0 +1,72 @@
+# Shared development checks for EPSM Python repositories.
+#
+# Call it from a repository's .github/workflows/ci.yml:
+#
+#   jobs:
+#     ci:
+#       uses: SB-Chalmers/epsm_development/.github/workflows/python-checks.yml@main
+#       with:
+#         install: python -m pip install -e ".[dev]"
+#         test: python -m pytest -q
+#
+# See docs/ci.md for every input.
+name: Python checks
+
+on:
+  workflow_call:
+    inputs:
+      python-version:
+        description: Python version for the single development job
+        type: string
+        default: '3.13'
+      prepare:
+        description: Commands run before install, for example downloading sibling wheels. GH_TOKEN is set to the caller's token.
+        type: string
+        default: ''
+      install:
+        description: Commands that install the package and its test tools
+        type: string
+        default: python -m pip install -e ".[dev]"
+      test:
+        description: Commands that run the offline development checks
+        type: string
+        default: python -m pytest -q
+      build-wheel:
+        description: Build the wheel after the tests, to check the packaging
+        type: boolean
+        default: true
+      timeout-minutes:
+        description: Job time limit
+        type: number
+        default: 15
+
+permissions:
+  contents: read
+
+jobs:
+  checks:
+    name: checks
+    runs-on: ubuntu-24.04
+    timeout-minutes: ${{ inputs.timeout-minutes }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ inputs.python-version }}
+      - name: Prepare
+        if: inputs.prepare != ''
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: ${{ inputs.prepare }}
+      - name: Install
+        if: inputs.install != ''
+        run: ${{ inputs.install }}
+      - name: Run development checks
+        run: ${{ inputs.test }}
+      - name: Build the wheel
+        if: inputs.build-wheel
+        run: |
+          python -m pip install build
+          python -m build --wheel
