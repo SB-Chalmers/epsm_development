@@ -155,6 +155,38 @@ Mark engine, database, network and slow tests. A missing service may skip an opt
 
 Tests shared by two packages check that the object returned by one can be used by the other. Keep them small and agree them with both package owners. One successful end-to-end example does not replace either package's own tests.
 
+## HTTP APIs in applications
+
+An application such as EPSM Studio has an HTTP API instead of a Python one. The
+browser frontend is its main client, so the API follows these rules:
+
+- **Paths name things.** Use plural nouns, nested where one thing belongs to
+  another: `/projects/{project_id}/studies/{study_id}`. Use `GET` to read,
+  `POST` to create, `PATCH` or `PUT` to change and `DELETE` to remove.
+- **Actions use the shared verbs.** An operation that isn't a change to a
+  stored thing is a `POST` to a verb path, such as `/constructions/check` or
+  `/runs/{run_id}/retry`. Use `check`, `run` and `assess` where they fit, as in
+  [shared verbs](engineering-style.md#shared-verbs).
+- **Status codes say what happened.** Return `201` with the new item after a
+  create, `204` with no body after a delete, `401` when sign-in is needed, `404`
+  when the item isn't in the user's workspace and `422` for invalid input.
+- **Errors have one shape.** Every error body is
+  `{"code": "NOT_FOUND", "message": "..."}`: a stable upper-case code for the
+  client and a plain-language message for the user. Validation errors add the
+  field details under `detail`.
+- **Downloads name their format.** Files end in their extension, such as
+  `/runs/{run_id}/results.csv`, and state units in a header or column name.
+- **Values carry units in their names.** Use the same field names and units as
+  the Python packages, such as `floor_area_m2`.
+- **The API has a version.** Put the version in the API's metadata and say in
+  the release notes when a path or field changes. Changes are a clean break,
+  as in [renamed public names](engineering-style.md#renamed-public-names).
+- **The application calls the packages through their public APIs.** It doesn't
+  repeat their calculations or read their files directly.
+
+Document the API in the application's backend README, with one example request
+and response for each group of paths.
+
 ## Each repository teaches its own public API
 
 Each package repository should include a short introduction, executable examples and notebooks using its public API. These help developers test the package independently before connecting it to EPSM.
