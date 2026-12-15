@@ -29,6 +29,8 @@ Names in this layout are examples. Choose names that explain the actual job of y
 
 Keep `__init__.py` deliberate and small. Export the few stable objects or functions that most users need. Keep advanced operations in named modules. Do not use wildcard imports to expose everything, or make import order decide which implementation a user receives.
 
+For example, `epsm` exports seven names: `Building`, `Portfolio`, `RenovationPackage`, `StagedPackage`, `sample`, `configure_logging` and `reset_logging`. The current top level of every EPSM package is listed in [top-level names in each package](engineering-style.md#top-level-names-in-each-package).
+
 For example, a package that actually owns these classes could advertise:
 
 ```python
