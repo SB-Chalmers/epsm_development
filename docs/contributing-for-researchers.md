@@ -43,8 +43,7 @@ owns the thing you want to change. If you are not sure, open it in
 | How we write code and documentation | `epsm_development` (this handbook) |
 
 The [responsibility table](engineering-style.md#responsibility-boundaries)
-gives the full list of what each package does and does not do. Some packages
-are not public yet. If you cannot open one, use `epsm`.
+gives the full list of what each package does and does not do.
 
 ## Propose a change
 
@@ -54,12 +53,20 @@ are not public yet. If you cannot open one, use `epsm`.
    after the change, such as `feature/add-district-heating-factors`. `main`
    holds releases only.
 3. **Install the package for development.** Each package's `CONTRIBUTING.md`
-   gives the exact commands. Most use:
+   gives the exact commands. The EPSM packages are not on PyPI yet, so the
+   command also installs the sibling packages from their `dev` branches, for
+   example in `epsm_lca`:
 
    ```sh
-   python -m pip install -e ".[dev]"
+   python -m pip install -e ".[dev]" \
+     "smhi2epw @ git+https://github.com/SB-Chalmers/smhi2epw.git@dev" \
+     "epsm_data @ git+https://github.com/SB-Chalmers/epsm_data.git@dev" \
+     "epsm_core @ git+https://github.com/SB-Chalmers/epsm_core.git@dev"
    python -m pytest -q
    ```
+
+   Packages that depend on `epsm_rc` build its Rust kernels, which needs a
+   [Rust toolchain](https://rustup.rs).
 
 4. **Make the change with a test.** Write a test that shows the behaviour you
    want, then the change that makes it pass. Update the docstring and any
