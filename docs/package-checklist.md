@@ -75,3 +75,24 @@ example by running a command or opening a file. "Mostly done" is not ticked.
       to ghcr.io for applications, as in
       [prepare a release](branches-and-releases.md#prepare-a-release).
 - [ ] The package's `dev` head is listed in `epsm`'s `compatibility-candidate.json`.
+
+## Applications
+
+An application, such as EPSM Studio, uses the same checklist with these
+changes:
+
+- **API:** check the HTTP API against
+  [HTTP APIs in applications](io-and-api.md#http-apis-in-applications). The
+  verbs, results shape and representation items apply to any Python package the
+  application ships, not to its web pages.
+- **Documentation:** a Sphinx reference and doctests are needed only for Python
+  code that others import. The HTTP API is documented in the backend README.
+  End-to-end browser tests take the place of notebooks.
+- **CI:** besides the `ci` job, a pull request may run checks limited by path
+  filters to the parts it changes, such as the backend tests when `backend/`
+  changes or an image build when a Dockerfile changes.
+- **Packaging:** the version is in `package.json` and the backend's
+  `pyproject.toml`, and both match. Images are published to ghcr.io from a
+  tagged release. The EPSM packages the application runs are pinned in one
+  file.
+
