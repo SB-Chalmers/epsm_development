@@ -148,6 +148,37 @@ test. Run it once at the freeze, and again only if a fix changes a package.
 Do not run it to get another green check on a revision that has already
 passed.
 
+### Check all `dev` heads together
+
+Each package's `ci` job installs its siblings from released wheels, so a change
+that breaks another package's `dev` branch passes there and shows up only at the
+freeze. `epsm` has a check that installs the `dev` head of every package into one
+environment and runs each package's own tests against the others.
+
+Run it on your own machine:
+
+```bash
+git clone https://github.com/SB-Chalmers/epsm && cd epsm
+bash scripts/dev_integration.sh --work ~/epsm-dev-integration
+```
+
+It clones or updates every repository in the working directory, installs them
+all from those clones, runs each test suite and prints a table of passed,
+failed and skipped tests per package. Name packages to run only their suites,
+for example `bash scripts/dev_integration.sh epsm_rc epsm_workflows`; every
+package is still installed. `--clones DIR` uses clones you already have, as
+they are. It needs git, uv, Node.js 22 and a Rust toolchain. Set
+`ENERGYPLUS_EXE` to an EnergyPlus 24.2 executable, or the tests that need it
+skip themselves. The whole run takes about 25 minutes with EnergyPlus.
+
+The same script runs in the **Dev integration** workflow in `epsm`. It starts
+only by hand (Actions, Dev integration, Run workflow): there is no schedule and
+no pull request trigger. Run it after a day of merges across packages, and
+before Release verification at the freeze. Read a failure in the job summary or
+the `dev-integration-logs` artifact, fix it on `dev` in the package that owns
+it, and rerun only that package's suite, locally or by naming it in the
+workflow's packages field.
+
 ### Release steps
 
 1. **Freeze.** Stop merging features. Update the candidate to the frozen `dev`
@@ -258,6 +289,7 @@ These are settings to apply when each repository adopts the policy. Adding this 
 | Check | When it runs | Scope |
 | --- | --- | --- |
 | `ci` | Pull requests into `dev` or `main` | One Python 3.13 job, or Node.js 22 for frontend work; package tests and a build |
+| Dev integration | By hand in `epsm`, after merges across packages and at the freeze | Every package's `dev` head installed together; each package's own tests |
 | Release verification | Explicitly before a version tag or publication, or when an affected integration needs it | Supported Python versions, installed packages, real engines, database or browser checks and examples |
 | Platform metadata report | Weekly or explicitly requested in `epsm` | Dependency metadata and source references; no downstream workflow dispatches |
 
