@@ -186,8 +186,9 @@ browser frontend is its main client, so the API follows these rules:
 - **The application calls the packages through their public APIs.** It doesn't
   repeat their calculations or read their files directly.
 
-Document the API in the application's backend README, with one example request
-and response for each group of paths.
+Document the API in the application's backend README: a table of every method
+and path with what it does, the error codes, and how to sign in and send
+writes.
 
 ## Each repository teaches its own public API
 
