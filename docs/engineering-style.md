@@ -197,7 +197,8 @@ print(building.quantities().by_material())
 Supply inspected weather to the calculation. It belongs to the retained evaluation, outside the physical Building snapshot. This example needs an EPW file and EnergyPlus installation; complete LCA additionally requires explicit assessment settings and factors.
 
 ```python
-from epsm import Building, Weather
+from epsm import Building
+from epsm_core import Weather
 
 building = Building(preset="illustrative-reference")
 weather = Weather.from_epw("weather.epw")

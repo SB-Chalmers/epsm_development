@@ -93,7 +93,7 @@ Packages must remain independently usable. Database and Catalogue do not need Co
 
 **Geometry.** State the coordinate reference system, horizontal and vertical units, local origin, orientation and treatment of holes and disconnected parts. A preview may use a local origin for numerical stability; it must retain the mapping back to the model's coordinates.
 
-**Time.** State the simulation calendar, timestamps, interval meaning, timezone or fixed offset, and leap-year handling. Keep the weather source period separate from the simulation calendar. This distinction will matter for a typical meteorological year (TMY), which combines representative weather periods, and for future weather. Those methods remain future scope until implemented and checked.
+**Time.** State the simulation calendar, timestamps, interval meaning, timezone or fixed offset, and leap-year handling. Keep the weather source period separate from the simulation calendar. This distinction matters for a typical meteorological year (TMY), which combines months from different years (`smhi2epw.compile_tmy`), and for future weather (`smhi2epw.morph_epw`).
 
 **Evidence and assumptions.** Preserve the source observation when selecting or overriding it. Record value origin, mapping verification, certificate scope and physical plausibility separately; one `valid` flag cannot answer all four questions. A shared certificate quantity must not become an independent measurement for every linked building.
 
