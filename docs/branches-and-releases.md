@@ -100,6 +100,7 @@ label where it fits.
 | Kind | `decision` | A choice that someone has to make before work can go on |
 | Kind | `maintenance` | Repository upkeep: branches, labels, CI |
 | Kind | `roadmap` | A package roadmap or the platform tracker |
+| Kind | `question` | More information is needed before work can start |
 | Area | `api` | Public API and namespace |
 | Area | `modelling` | Physics, model behaviour and agreement between engines |
 | Area | `data sources` | Datasets, sources and licensing of values |
@@ -107,8 +108,18 @@ label where it fits.
 | Status | `package dependency` | Blocked on another EPSM package |
 | Status | `phase-1`, `phase-2` | In this release, or after it |
 
-A repository may add area labels of its own, such as Studio's `student journey`.
-Do not use labels named after a tool or assistant.
+The GitHub defaults `duplicate`, `invalid`, `wontfix`, `good first issue` and
+`help wanted` stay for triage. A repository may add area labels of its own, such as
+Studio's `student journey`. Do not use labels named after a tool or assistant.
+
+The list lives in [`labels.json`](labels.json). `scripts/sync_labels.py` creates
+missing shared labels in a repository and corrects their colour and description; it
+never deletes or renames a label. `--check` changes nothing and also lists open
+issues without a kind label:
+
+```sh
+python scripts/sync_labels.py SB-Chalmers/epsm_core --check
+```
 
 The [GitHub templates](templates/github/) hold the pull request template and the
 bug report and feature request templates. Copy them into a repository's `.github/`
