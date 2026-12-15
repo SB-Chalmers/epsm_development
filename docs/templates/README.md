@@ -13,6 +13,7 @@ These files help you start a Python module or a public object in the EPSM style.
 | [Sphinx configuration](sphinx-conf.py.tmpl) | Rendering NumPy docstrings from an installed package |
 | [API reference page](api-reference.rst.tmpl) | A short list of public classes and functions for Sphinx to document |
 | [Branch policy](branch-policy.md.tmpl) | Shared `main`/`dev` rules, feature and experiment branches, release checks and urgent fixes |
+| [GitHub templates](github/) | Pull request template and bug report and feature request templates |
 
 The `.tmpl` extension marks a file to adapt. Copy a Python module into the package that owns your feature and give it a `.py` name. Put an adapted notebook in `examples/` with a numbered `.ipynb` name. Use the README template for the repository's `README.md`.
 

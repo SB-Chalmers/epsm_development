@@ -1,0 +1,116 @@
+[
+  {
+    "name": "bug",
+    "color": "d73a4a",
+    "description": "Something does not work as documented",
+    "group": "kind"
+  },
+  {
+    "name": "enhancement",
+    "color": "a2eeef",
+    "description": "New behaviour or a change to existing behaviour",
+    "group": "kind"
+  },
+  {
+    "name": "documentation",
+    "color": "0075ca",
+    "description": "Docs, examples and guides",
+    "group": "kind"
+  },
+  {
+    "name": "maintenance",
+    "color": "BFD4F2",
+    "description": "Repository upkeep: branches, labels, CI",
+    "group": "kind"
+  },
+  {
+    "name": "decision",
+    "color": "D93F0B",
+    "description": "A choice someone has to make before work can go on",
+    "group": "kind"
+  },
+  {
+    "name": "roadmap",
+    "color": "5319E7",
+    "description": "A package roadmap or the platform tracker",
+    "group": "kind"
+  },
+  {
+    "name": "question",
+    "color": "d876e3",
+    "description": "Further information is needed",
+    "group": "kind"
+  },
+  {
+    "name": "api",
+    "color": "1D76DB",
+    "description": "Public API and namespace",
+    "group": "area"
+  },
+  {
+    "name": "modelling",
+    "color": "5319E7",
+    "description": "Physics, model behaviour and agreement between engines",
+    "group": "area"
+  },
+  {
+    "name": "data sources",
+    "color": "C2E0C6",
+    "description": "Datasets, sources and licensing of values",
+    "group": "area"
+  },
+  {
+    "name": "release",
+    "color": "0E8A16",
+    "description": "Packaging, tags, PyPI and release preparation",
+    "group": "area"
+  },
+  {
+    "name": "package dependency",
+    "color": "FBCA04",
+    "description": "Blocked on another EPSM package",
+    "group": "status"
+  },
+  {
+    "name": "phase-1",
+    "color": "0E8A16",
+    "description": "December 2026 release scope",
+    "group": "status"
+  },
+  {
+    "name": "phase-2",
+    "color": "C5DEF5",
+    "description": "After the December 2026 release",
+    "group": "status"
+  },
+  {
+    "name": "duplicate",
+    "color": "cfd3d7",
+    "description": "This issue or pull request already exists",
+    "group": "triage"
+  },
+  {
+    "name": "invalid",
+    "color": "e4e669",
+    "description": "This doesn't seem right",
+    "group": "triage"
+  },
+  {
+    "name": "wontfix",
+    "color": "ffffff",
+    "description": "This will not be worked on",
+    "group": "triage"
+  },
+  {
+    "name": "good first issue",
+    "color": "7057ff",
+    "description": "Good for newcomers",
+    "group": "triage"
+  },
+  {
+    "name": "help wanted",
+    "color": "008672",
+    "description": "Extra attention is needed",
+    "group": "triage"
+  }
+]

@@ -14,6 +14,14 @@ Check the [common use cases](use_cases/README.md) for a task that already descri
 
 You do not have to redesign a whole package to fix one problem. Keep the change small enough that another person can understand and check it.
 
+## Issues first
+
+Every change starts with an issue, and every pull request fixes one or more
+issues. Open or find the issue, give it a label, branch from `dev`, and link the
+issue from the pull request with `Closes #123`. After a merge into `dev`, close
+the issue by hand. The steps and the shared labels are in
+[issues, pull requests and labels](docs/branches-and-releases.md#issues-pull-requests-and-labels).
+
 ## Start from dev
 
 `main` holds stable releases. `dev` is the shared home for development. Start a feature or experiment branch from the current `dev`, then send the completed change back to `dev` through a reviewed pull request.

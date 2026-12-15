@@ -60,6 +60,71 @@ issue, which rolls up into the platform tracker in `epsm`. Then write the tests,
 
 Do not send an ordinary feature or experiment straight to `main`. If an experiment is ready to become a supported feature, state what is supported, add its tests and examples, and merge that work into `dev`. Merging an experiment does not establish scientific accuracy.
 
+## Issues, pull requests and labels
+
+Every change starts with an issue, and every pull request fixes one or more issues.
+
+1. **Open or find an issue.** Search the open issues first. If none fits, open one
+   with the bug report or feature request template. Say what is wrong or wanted,
+   and what "done" looks like. Small fixes such as typos still get a short issue.
+2. **Label it and add it to the roadmap.** Give it a kind label (below), and add it
+   to the package's roadmap issue, which rolls up into the platform tracker in `epsm`.
+3. **Branch from `dev`** with a descriptive name, as in
+   [name branches after the work](#name-branches-after-the-work). Keep the branch to
+   the issue's scope; unrelated changes get their own issue.
+4. **Open a pull request into `dev`.** Fill in the pull request template and link
+   every issue it resolves with a closing keyword, one per line (`Closes #123`).
+   Use `Refs #125` for a related issue the pull request does not finish. A pull
+   request without a linked issue is not ready for review.
+5. **Close the issue by hand.** GitHub closes linked issues only when a pull request
+   reaches the default branch, `main`. After a merge into `dev`, close each issue
+   with a short comment that names the pull request, and tick it on the roadmap.
+
+If the work turns out larger than the issue, split it into follow-up issues instead
+of growing the pull request.
+
+Keep agent instruction files, assistant transcripts and links to them out of the
+repository and commit messages. Record decisions in the issue or pull request.
+
+### Shared labels
+
+Every EPSM repository uses the same labels, so one search works across packages.
+Each open issue has at least one **kind** label, and an **area** or **status**
+label where it fits.
+
+| Group | Label | Use it for |
+| --- | --- | --- |
+| Kind | `bug` | Something does not work as documented |
+| Kind | `enhancement` | New behaviour or a change to existing behaviour |
+| Kind | `documentation` | Docs, examples and guides |
+| Kind | `decision` | A choice that someone has to make before work can go on |
+| Kind | `maintenance` | Repository upkeep: branches, labels, CI |
+| Kind | `roadmap` | A package roadmap or the platform tracker |
+| Kind | `question` | More information is needed before work can start |
+| Area | `api` | Public API and namespace |
+| Area | `modelling` | Physics, model behaviour and agreement between engines |
+| Area | `data sources` | Datasets, sources and licensing of values |
+| Area | `release` | Packaging, tags, PyPI and release preparation |
+| Status | `package dependency` | Blocked on another EPSM package |
+| Status | `phase-1`, `phase-2` | In this release, or after it |
+
+The GitHub defaults `duplicate`, `invalid`, `wontfix`, `good first issue` and
+`help wanted` stay for triage. A repository may add area labels of its own, such as
+Studio's `student journey`. Do not use labels named after a tool or assistant.
+
+The list lives in [`labels.json`](labels.json). `scripts/sync_labels.py` creates
+missing shared labels in a repository and corrects their colour and description; it
+never deletes or renames a label. `--check` changes nothing and also lists open
+issues without a kind label:
+
+```sh
+python scripts/sync_labels.py SB-Chalmers/epsm_core --check
+```
+
+The [GitHub templates](templates/github/) hold the pull request template and the
+bug report and feature request templates. Copy them into a repository's `.github/`
+folder and adjust the checks list to that repository.
+
 ## Prepare a release
 
 EPSM releases all packages together, once, at the end of a development cycle.
