@@ -1,0 +1,20 @@
+cff-version: 1.2.0
+message: "If you refer to the EPSM development handbook, please cite it as below, with the version you used."
+title: "EPSM Development: engineering handbook for the EPSM platform"
+type: software
+authors:
+  - family-names: Somanath
+    given-names: Sanjay
+    orcid: "https://orcid.org/0000-0001-8561-1588"
+    affiliation: Chalmers University of Technology
+  - family-names: Hollberg
+    given-names: Alexander
+    orcid: "https://orcid.org/0000-0002-9756-2362"
+    affiliation: Chalmers University of Technology
+repository-code: "https://github.com/SB-Chalmers/epsm_development"
+license: MIT
+abstract: "Shared engineering, API, documentation and release guidance for the packages of the EPSM building renovation and energy modelling platform."
+keywords:
+  - research software engineering
+  - urban building energy modelling
+  - renovation
