@@ -587,7 +587,26 @@ The rules:
 - A single Building has the same `check()` and `evaluate()`; it is evaluated as a portfolio of one.
 - Large campaigns run through `epsm_workflows`, using the same package objects.
 
-The top-level `epsm` namespace is `Building`, `Portfolio`, `RenovationPackage`, `StagedPackage` and `sample`. Everything else is imported from the package that owns it.
+The top-level `epsm` namespace is `Building`, `Portfolio`, `RenovationPackage`, `StagedPackage` and `sample`, plus `configure_logging` and `reset_logging` (see [Logging across packages](logging.md)). Everything else is imported from the package that owns it.
+
+### Top-level names in each package
+
+Every package keeps a short top level: the objects and functions most users need. Everything else is imported from its module, for example `from epsm_core.specs import ...`. The December 2026 release shrank each top level to these names:
+
+| Package | Top-level names |
+| --- | --- |
+| `epsm` | `Building`, `Portfolio`, `RenovationPackage`, `StagedPackage`, `sample`, `configure_logging`, `reset_logging` |
+| `epsm_core` | `Building`, `BuildingSnapshot`, `Weather`, `Footprint`, `Readiness`, `SimulationResult`, `engine`, `Engine`, `available_engines`, `apply_delivery` |
+| `epsm_data` | `Catalogue`, `RenovationCatalogue`, `Archetype`, `ConstructionSet`, `Element`, `Component`, `Layer`, `Material`, `EnvironmentalFactor`, `RenovationMeasure`, `OperatingProfile`, `HVACTemplate` |
+| `epsm_rc` | `RCEngine`, `RCSettings`, `simulate_building`, `preflight`, `output_capabilities`, `PreparationCache`, `Building5R1C`, `EngineComparison`, `prepare_engine_comparison` |
+| `epsm_lca` | `assess`, `assess_renovation`, `assess_renovation_cost`, `assess_pathway`, `assess_end_of_life`, `check_catalogue`, `AssessmentSettings`, `CostSettings`, `AnnualEnergy`, `ExistingComponents`, and the result types `LCAResult`, `RenovationResult`, `RenovationCostResult`, `PathwayResult`, `EndOfLifeResult`, `CatalogueCheck` |
+| `epsm_db` | `Lake`, `Database`, `Stock`, `StockCell`, `BuildingRecord`, `Receipt`, `BuildingType`, and the errors `PublicationPendingError`, `RecordNotFoundError`, `BoundaryUnavailableError`, `SnapshotMismatchError`, `SnapshotUnavailableError` |
+| `epsm_workflows` | `WorkflowSpec`, `Plan`, `PreparedEvaluation`, `prepare`, `optimise_renovations`, `RenovationTree`, `VeraExecutor` |
+| `epsm_studies` | `Study`, `StudySpec`, `StudyResults`, `PaperStudy`, `compare_energy_results`, `write_comparison_report`, `PackageComparison`, `compare_packages` |
+| `smhi2epw` | `get_weather`, `compile_epw`, `compile_tmy`, `compile_amy_batch`, `morph_epw`, `read_epw`, `read_epw_header`, `list_stations`, `WeatherFile`, `WeatherLibrary`, `EPWConfig`, `Smhi2EpwError` |
+| `epsm_viewer` | `view_scene`, `write_scene`, `scene_widget`, `ViewerHandle` |
+
+Each package's `__all__` is the source of truth; its release notes list every name that moved and its new import. Add a name to a top level only when most users of the package need it.
 
 ### One results shape
 
