@@ -169,7 +169,7 @@ for example `bash scripts/dev_integration.sh epsm_rc epsm_workflows`; every
 package is still installed. `--clones DIR` uses clones you already have, as
 they are. It needs git, uv, Node.js 22 and a Rust toolchain. Set
 `ENERGYPLUS_EXE` to an EnergyPlus 24.2 executable, or the tests that need it
-skip themselves. The whole run takes about 25 minutes with EnergyPlus.
+skip themselves. The whole run takes about 35 minutes with EnergyPlus.
 
 The same script runs in the **Dev integration** workflow in `epsm`. It starts
 only by hand (Actions, Dev integration, Run workflow): there is no schedule and
