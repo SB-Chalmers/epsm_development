@@ -176,8 +176,10 @@ browser frontend is its main client, so the API follows these rules:
   field details under `detail`.
 - **Downloads name their format.** Files end in their extension, such as
   `/runs/{run_id}/results.csv`, and state units in a header or column name.
-- **Values carry units in their names.** Use the same field names and units as
-  the Python packages, such as `floor_area_m2`.
+- **Package values keep their names and units.** The application's own fields
+  follow the frontend's naming, such as `reducedMotion`. Values that come from
+  an EPSM package keep that package's name and unit, such as
+  `space_heating_demand_kwh`, so a reader can find them in the package docs.
 - **The API has a version.** Put the version in the API's metadata and say in
   the release notes when a path or field changes. Changes are a clean break,
   as in [renamed public names](engineering-style.md#renamed-public-names).
