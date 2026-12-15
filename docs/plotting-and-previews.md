@@ -63,7 +63,8 @@ artifact download and installation. Check the
 artifact exists. With the checked wheel installed:
 
 ```python
-from epsm_core import Footprint, GeometrySpec
+from epsm_core import Footprint
+from epsm_core.specs import GeometrySpec
 from epsm_viewer import scene_widget, view_scene
 
 geometry = GeometrySpec.from_footprint(

@@ -81,7 +81,7 @@ measurement evidence for post-2021 buildings.
 ## Working with a Building
 
 ```python
-from epsm import Building, Weather
+from epsm import Building
 
 building = Building(preset="illustrative-reference")  # Explicit teaching inputs.
 blank = Building.empty()
@@ -93,7 +93,8 @@ readiness = building.readiness(engine="energyplus")
 With an inspected EPW and EnergyPlus installed:
 
 ```python
-from epsm import Building, Weather
+from epsm import Building
+from epsm_core import Weather
 
 building = Building(preset="illustrative-reference")
 weather = Weather.from_epw("weather.epw")
