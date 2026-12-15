@@ -10,7 +10,7 @@ consumer and installed gates pass.
 ## Branch and review discipline
 
 Follow [Branches and releases](branches-and-releases.md). Each row below is a
-separate `codex/` branch from that repository's current `origin/dev`, with a PR to
+separate `feature/` branch from that repository's current `origin/dev`, with a PR to
 lowercase `dev`. Preserve active checkouts in separate worktrees. Leave Data's
 historical uppercase `DEV`, Djamila history and published tags untouched.
 
@@ -22,7 +22,8 @@ versions and tags are a separate release process.
 ## Ordered changes
 
 The table records the approved sequence, rather than live completion status.
-See the verification register for completed merges. Branch names omit `codex/`.
+See the verification register for completed merges. Branch names omit the
+`feature/` prefix.
 
 | Step | Repository | Branch | Change and merge evidence |
 | --- | --- | --- | --- |
